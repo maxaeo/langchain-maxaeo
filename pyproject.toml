@@ -42,7 +42,7 @@ test = [
   "pytest>=8",
   "pytest-asyncio>=0.23",
   "pytest-socket>=0.7",
-  "langchain-tests==1.2.0",
+  "langchain-tests==1.2.0; python_version >= '3.11'",
 ]
 lint = ["ruff>=0.6"]
 typing = ["mypy>=1.10"]

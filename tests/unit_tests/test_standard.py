@@ -2,7 +2,11 @@
 
 from typing import Any, Dict, Tuple, Type
 
-from langchain_tests.unit_tests import ToolsUnitTests
+import pytest
+
+pytest.importorskip("langchain_tests")  # langchain-tests needs Python >= 3.11
+
+from langchain_tests.unit_tests import ToolsUnitTests  # noqa: E402
 
 from langchain_maxaeo import MaxAEOAsk, MaxAEOBrandMentions
 

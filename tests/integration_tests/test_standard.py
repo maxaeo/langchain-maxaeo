@@ -8,7 +8,10 @@ import os
 from typing import Any, Dict, Type
 
 import pytest
-from langchain_tests.integration_tests import RetrieversIntegrationTests, ToolsIntegrationTests
+
+pytest.importorskip("langchain_tests")  # langchain-tests needs Python >= 3.11
+
+from langchain_tests.integration_tests import RetrieversIntegrationTests, ToolsIntegrationTests  # noqa: E402
 
 from langchain_maxaeo import MaxAEOAsk, MaxAEORetriever
 
