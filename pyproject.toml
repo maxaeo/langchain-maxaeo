@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-maxaeo"
+version = "0.1.0"
+description = "LangChain tools and retriever for MaxAEO: ask ChatGPT, Perplexity, Gemini, Google AI Mode and more through their real web apps, check brand mentions and get the pages they cite."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "MaxAEO", email = "support@maxaeo.ai" }]
+keywords = [
+  "langchain", "maxaeo", "ai visibility", "geo", "aeo", "generative engine optimization",
+  "llm monitoring", "brand monitoring", "chatgpt", "perplexity", "gemini", "google ai mode",
+  "ai overviews", "seo", "agents", "tools",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+dependencies = [
+  "langchain-core>=0.3.0,<2.0.0",
+  "maxaeo>=0.2.0",
+]
+
+[project.urls]
+Homepage = "https://maxaeo.ai/ai-visibility-api/?utm_source=langchain&utm_medium=integration"
+Documentation = "https://github.com/maxaeo/langchain-maxaeo#readme"
+"API docs" = "https://maxaeo.ai/docs/developers/?utm_source=langchain&utm_medium=integration"
+Pricing = "https://maxaeo.ai/developers/pricing?utm_source=langchain&utm_medium=integration"
+Repository = "https://github.com/maxaeo/langchain-maxaeo"
+Issues = "https://github.com/maxaeo/langchain-maxaeo/issues"
+
+[dependency-groups]
+test = [
+  "pytest>=8",
+  "pytest-asyncio>=0.23",
+  "pytest-socket>=0.7",
+  "langchain-tests==1.2.0",
+]
+lint = ["ruff>=0.6"]
+typing = ["mypy>=1.10"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_maxaeo"]
+
+[tool.hatch.build.targets.sdist]
+include = ["langchain_maxaeo", "tests", "README.md", "LICENSE"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["UP006", "UP007", "UP035", "UP045"]
+
+[tool.mypy]
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --strict-config"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+  "integration: calls the real MaxAEO API and spends credits",
+]
